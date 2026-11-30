@@ -1,0 +1,25 @@
+package com.example.MyTester.core.repository;
+
+
+import com.example.MyTester.core.model.Person;
+import com.example.MyTester.core.model.enums.PersonType;
+
+import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
+
+import java.util.List;
+import java.util.Optional;
+
+@Repository
+public interface PersonRepository extends JpaRepository<Person, Long> {
+
+    List<Person> findAllByType(PersonType type);
+
+    Optional<Person> findFirstByOrderByCreatedAtDesc();
+
+    Optional<Person> findByEmailAddressIgnoreCase(final String emailAddress);
+
+    boolean existsByEmailAddressIgnoreCase(final String emailAddress);
+
+    boolean existsByMobilePhoneNumber(final String mobilePhoneNumber);
+}

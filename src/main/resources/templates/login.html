@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login</title>
+    <link rel="stylesheet" th:href="@{/css/login.css}">
+</head>
+<body>
+<main class="login-box">
+    <h1>Login</h1>
+
+    <p class="alert alert-error" th:if="${param.error}" role="alert">
+        Invalid email/phone or password.
+    </p>
+    <p class="alert alert-success" th:if="${param.logout}" role="status">
+        You have been logged out.
+    </p>
+
+    <form th:action="@{/login}" method="post">
+        <div class="field">
+            <label for="username">Email or phone</label>
+            <input
+                    type="text"
+                    id="username"
+                    name="username"
+                    placeholder="name@email.com or 6912345678"
+                    pattern="[^@\s]+@[^@\s]+\.[^@\s]+|\+?[0-9 ]{10,15}"
+                    title="Enter a valid email or a phone number (10–15 digits)"
+                    autocomplete="username"
+                    autocapitalize="none"
+                    spellcheck="false"
+                    required>
+        </div>
+
+        <div class="field">
+            <label for="password">Password</label>
+            <div class="password-wrap">
+                <input
+                        type="password"
+                        id="password"
+                        name="password"
+                        placeholder="Your password"
+                        minlength="5"
+                        autocomplete="current-password"
+                        required>
+                <button type="button" class="toggle-pass"
+                        aria-controls="password" aria-pressed="false">Show</button>
+            </div>
+        </div>
+
+        <div class="option">
+            <label><input type="checkbox" name="remember-me"> Remember me</label>
+            <a th:href="@{/forgot-password}">Forgot your password?</a>
+        </div>
+
+        <button type="submit" class="submit">Log in</button>
+    </form>
+</main>
+
+<script th:src="@{/js/login.js}"></script>
+</body>
+</html>
